@@ -3,19 +3,24 @@ import mongoose from "mongoose";
 const clothesItemSchema = new mongoose.Schema({
   id: {
     type: Number,
-    require: true,
+    required: true,
   },
   name: {
     type: String,
-    require: true,
+    required: true,
   },
   image: {
     type: String,
-    require: true,
+    required: true,
   },
   fit: {
     type: String,
-    enum: ["t-shirt", "hoddie", "shorts", "shirt", "pants"],
+    enum: ["men", "women", "kids"],
+    required: true,
+  },
+  category: {
+    type: String,
+    enum: ["t-shirt", "shirt", "hoodie", "pants", "shorts"],
     required: true,
   },
   color: {
@@ -31,7 +36,7 @@ const clothesItemSchema = new mongoose.Schema({
     enum: ["XS", "S", "M", "L", "XL", "XXL"],
     required: true,
   },
-  PRICE: {
+  price: {
     type: Number,
     required: true,
   },
